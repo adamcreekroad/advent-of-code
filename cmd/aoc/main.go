@@ -22,10 +22,13 @@ func main() {
 
 	var result int
 
-	if cli.Part == 1 {
+	switch cli.Part {
+	case 1:
 		result = handler.PartOne()
-	} else {
+	case 2:
 		result = handler.PartTwo()
+	default:
+		panic("Invalid part provided")
 	}
 
 	fmt.Println("The result is:", result)

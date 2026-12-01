@@ -2,6 +2,7 @@ package puzzle
 
 import (
 	"github.com/adamcreekroad/advent-of-code/puzzle/year25"
+	"github.com/adamcreekroad/advent-of-code/puzzle/year26"
 )
 
 type PuzzleYear interface {
@@ -29,7 +30,18 @@ func NewDay(year int, day int) Puzzle {
 			handler = year25.NewDayFour()
 		case 5:
 			handler = year25.NewDayFive()
+		default:
+			panic("Invalid day provided")
 		}
+	case 2026:
+		switch day {
+		case 1:
+			handler = year26.NewDayOne()
+		default:
+			panic("Invalid day provided")
+		}
+	default:
+		panic("Invalid year provided")
 	}
 
 	return handler
