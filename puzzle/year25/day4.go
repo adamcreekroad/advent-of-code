@@ -1,4 +1,4 @@
-package puzzle
+package year25
 
 import (
 	"os"
@@ -14,7 +14,7 @@ const (
 )
 
 func NewDayFour() *DayFour {
-	bytes, _ := os.ReadFile("input/day4.txt")
+	bytes, _ := os.ReadFile("input/2025/day4.txt")
 	input := string(bytes)
 
 	return &DayFour{input}

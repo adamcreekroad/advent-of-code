@@ -1,30 +1,28 @@
 package main
 
 import (
-	"flag"
 	"fmt"
 
-	"github.com/adamcreekroad/advent-of-code-2025/puzzle"
+	"github.com/adamcreekroad/advent-of-code/puzzle"
+	"github.com/alecthomas/kong"
 )
 
-var day int
-var part int
-
-func init() {
-	flag.IntVar(&day, "d", 1, "Which day to run")
-	flag.IntVar(&part, "p", 1, "Which part to run")
-
-	flag.Parse()
+var cli struct {
+	Year int `arg:"year" name:"year" help:"Year"`
+	Day  int `arg:"day" name:"day" help:"Day"`
+	Part int `arg:"part" name:"part" help:"Part"`
 }
 
 func main() {
-	fmt.Printf("Running day %d part %d...\n\n", day, part)
+	kong.Parse(&cli)
 
-	handler := puzzle.NewDay(day)
+	fmt.Printf("Running year %d day %d part %d...\n\n", cli.Year, cli.Day, cli.Part)
+
+	handler := puzzle.NewDay(cli.Year, cli.Day)
 
 	var result int
 
-	if part == 1 {
+	if cli.Part == 1 {
 		result = handler.PartOne()
 	} else {
 		result = handler.PartTwo()

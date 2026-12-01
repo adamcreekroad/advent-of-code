@@ -1,24 +1,35 @@
 package puzzle
 
+import (
+	"github.com/adamcreekroad/advent-of-code/puzzle/year25"
+)
+
+type PuzzleYear interface {
+	NewDayOne() *Puzzle
+}
+
 type Puzzle interface {
 	PartOne() int
 	PartTwo() int
 }
 
-func NewDay(day int) Puzzle {
+func NewDay(year int, day int) Puzzle {
 	var handler Puzzle
 
-	switch day {
-	case 1:
-		handler = NewDayOne()
-	case 2:
-		handler = NewDayTwo()
-	case 3:
-		handler = NewDayThree()
-	case 4:
-		handler = NewDayFour()
-	case 5:
-		handler = NewDayFive()
+	switch year {
+	case 2025:
+		switch day {
+		case 1:
+			handler = year25.NewDayOne()
+		case 2:
+			handler = year25.NewDayTwo()
+		case 3:
+			handler = year25.NewDayThree()
+		case 4:
+			handler = year25.NewDayFour()
+		case 5:
+			handler = year25.NewDayFive()
+		}
 	}
 
 	return handler

@@ -1,3 +1,5 @@
-module github.com/adamcreekroad/advent-of-code-2025
+module github.com/adamcreekroad/advent-of-code
 
-go 1.25.5
+go 1.27.3
+
+require github.com/alecthomas/kong v1.17.0

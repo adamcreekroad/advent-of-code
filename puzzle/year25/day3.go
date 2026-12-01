@@ -1,4 +1,4 @@
-package puzzle
+package year25
 
 import (
 	"cmp"
@@ -14,7 +14,7 @@ type DayThree struct {
 }
 
 func NewDayThree() *DayThree {
-	bytes, _ := os.ReadFile("input/day3.txt")
+	bytes, _ := os.ReadFile("input/2025/day3.txt")
 	input := string(bytes)
 
 	return &DayThree{input}
