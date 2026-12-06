@@ -21,14 +21,7 @@ func NewDayFive() *DayFive {
 func (d *DayFive) PartOne() int {
 	sum := 0
 	numbers := map[int]bool{}
-
-	buttonRegex := regexp.MustCompile(`\[([^\[\]]*)\]\s*`)
-
-	buttons := []string{}
-
-	for _, match := range buttonRegex.FindAllStringSubmatch(d.input, -1) {
-		buttons = append(buttons, match[1])
-	}
+	buttons := parseButtons(d.input)
 
 	for _, button1 := range buttons {
 		number := pressButton(button1, 0)
@@ -51,7 +44,52 @@ func (d *DayFive) PartOne() int {
 }
 
 func (d *DayFive) PartTwo() int {
-	return 0
+	sum := 0
+	numbers := map[int]bool{}
+	branches := map[string]bool{}
+	buttons := parseButtons(d.input)
+
+	for _, button1 := range buttons {
+		pressButtonRecursive(button1, 0, buttons, &sum, numbers, branches)
+	}
+
+	return sum
+}
+
+func parseButtons(buttonsString string) []string {
+	buttonRegex := regexp.MustCompile(`\[([^\[\]]*)\]\s*`)
+
+	buttons := []string{}
+
+	for _, match := range buttonRegex.FindAllStringSubmatch(buttonsString, -1) {
+		buttons = append(buttons, match[1])
+	}
+
+	return buttons
+}
+
+func pressButtonRecursive(
+	button string, number int, buttons []string, sum *int, numbers map[int]bool, branches map[string]bool,
+) {
+	newNumber := pressButton(button, number)
+	if newNumber > 9999 {
+		newNumber = number
+	}
+
+	if _, exists := numbers[newNumber]; !exists {
+		numbers[newNumber] = true
+		*sum += newNumber
+	}
+
+	for _, nextButton := range buttons {
+		branch := strconv.Itoa(newNumber) + "|" + nextButton
+		if _, exists := branches[branch]; exists {
+			continue
+		} else {
+			branches[branch] = true
+		}
+		pressButtonRecursive(nextButton, newNumber, buttons, sum, numbers, branches)
+	}
 }
 
 func pressButton(button string, number int) int {
