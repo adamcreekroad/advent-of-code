@@ -43,6 +43,8 @@ func NewDay(year int, day int) Puzzle {
 			handler = year26.NewDayThree()
 		case 5:
 			handler = year26.NewDayFive()
+		case 6:
+			handler = year26.NewDaySix()
 		default:
 			panic("Invalid day provided")
 		}
