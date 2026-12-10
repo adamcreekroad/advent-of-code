@@ -20,3 +20,14 @@
 </code></pre>
 <p>To begin, the Elves would like to know the ID of the light which is <em>exactly in the middle of the grid</em>. In the above example, the ID of the light in the middle of the grid is <code><em>6</em></code>.</p>
 <p>Analyze the wire connections described in the instruction manual. <em>What is the ID of the light which is exactly in the middle of the grid?</em></p>
+
+<h2 id="part2">--- Part Two ---</h2><p>Based on your analysis, the Elves start to untangle the giant grid of lights and wires. Directly connected lights are all the same distance apart, and the wires neatly form squares with lights at the corners. However, they quickly realize a new problem: they don't know the correct orientation for the grid!</p>
+<p>Fortunately, the lighting system also comes with a method that can be used to set up the grid in exactly the correct orientation by putting the lights with IDs <code>1</code>, <code>2</code>, and <code>3</code> at specific <a href="https://en.wikipedia.org/wiki/Cartesian_coordinate_system" target="_blank">coordinates</a>:</p>
+<ul>
+<li>The light with ID <code>1</code> goes at coordinates <code>47,30</code>.</li>
+<li>The light with ID <code>2</code> goes at coordinates <code>29,59</code>.</li>
+<li>The light with ID <code>3</code> goes at coordinates <code>56,35</code>.</li>
+</ul>
+<p>After flipping and rotating the grid appropriately to line up those lights at the necessary positions, the lighting system is correctly oriented.</p>
+<p>In the above example, if you were to instead place the light with ID <code>1</code> at <code>11,20</code>, place the light with ID <code>2</code> at <code>10,22</code>, and place the light with ID <code>3</code> at <code>12,20</code>, then the light with ID <code>7</code> would end up at coordinates <code><em>12,22</em></code>. (This example uses much smaller coordinates for light IDs <code>1</code>, <code>2</code>, and <code>3</code> because it unfolds into a much smaller shape than your actual input. Your actual input should use the three coordinates in the list above.)</p>
+<p>Once the lighting system is correctly positioned, <em>what are the coordinates of the light with ID <code>2026</code>?</em></p>

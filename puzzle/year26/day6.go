@@ -1,6 +1,7 @@
 package year26
 
 import (
+	"fmt"
 	"math"
 	"os"
 	"slices"
@@ -20,7 +21,52 @@ func NewDaySix() *DaySix {
 }
 
 func (d *DaySix) PartOne() any {
-	lights := parseLights(d.input)
+	grid, _ := buildGrid(d.input)
+	size := len(grid[0])
+
+	return grid[size/2][size/2]
+}
+
+func (d *DaySix) PartTwo() any {
+	coord := d.PartTwoCoord(2026, 20, 26)
+
+	return fmt.Sprintf("%d,%d", coord[0], coord[1])
+}
+
+// example scenario has a different offset and expected coordinate, expose this for test suite
+func (d *DaySix) PartTwoCoord(light int, offsetX int, offsetY int) [2]int {
+	grid, coords := buildGrid(d.input)
+	size := len(grid[0])
+
+outer:
+	for range 4 {
+		rotateGrid(size, grid, coords)
+
+		for range 4 {
+			flipGrid(size, grid, coords, "x")
+
+			if coords[1][0] > coords[2][0] &&
+				coords[1][0] < coords[3][0] &&
+				coords[3][1] >= coords[1][1] &&
+				coords[3][1] < coords[2][1] {
+				break outer
+			}
+		}
+	}
+
+	for x, column := range grid {
+		for y, light := range column {
+			coords[light] = [2]int{x + offsetX, y + offsetY}
+		}
+	}
+
+	return coords[light]
+}
+
+func buildGrid(input string) ([][]int, map[int][2]int) {
+	coords := make(map[int][2]int)
+
+	lights := parseLights(input)
 
 	corners := []int{}
 	sides := []int{}
@@ -36,7 +82,6 @@ func (d *DaySix) PartOne() any {
 	}
 
 	size := int(math.Sqrt(float64(len(lights))))
-	middle := size / 2
 
 	grid := make([][]int, size)
 	for i := range grid {
@@ -49,45 +94,90 @@ func (d *DaySix) PartOne() any {
 	}
 	copy(grid[0], side)
 
-	var center int
+	var current int
+	var previous int
+	var previousLeft *int
+	var previousRight *int
 
-x_loop:
-	for x := 1; x < len(grid); x++ {
-		current := grid[x-1][middle]
-		previous := grid[max(x-2, 0)][middle]
-		previousLeft := grid[max(x-2, 0)][middle-1]
-		previousRight := grid[max(x-2, 0)][middle+1]
-
-	connection_loop:
-		for connection := range lights[current] {
-			if connection == previous || connection == previousLeft || connection == previousRight {
+	for x := range len(grid) {
+		for y, light := range grid[x] {
+			if x == 0 {
+				coords[light] = [2]int{x, y}
 				continue
 			}
-			for connectionL := range lights[previousLeft] {
-				if connection == connectionL {
-					grid[x-1][middle-1] = connectionL
-					continue connection_loop
-				}
+			current = grid[x-1][y]
+			previous = grid[max(x-2, 0)][y]
+			if y > 0 {
+				previousLeft = &grid[max(x-2, 0)][y-1]
+			} else {
+				previousLeft = nil
 			}
-			for connectionR := range lights[previousRight] {
-				if connection == connectionR {
-					grid[x-1][middle+1] = connectionR
-					continue connection_loop
-				}
+			if y < size-1 {
+				previousRight = &grid[max(x-2, 0)][y+1]
+			} else {
+				previousRight = nil
 			}
-			grid[x][middle] = connection
-			if x == middle {
-				center = connection
-				break x_loop
+
+		connection_loop:
+			for connection := range lights[current] {
+				if connection == previous ||
+					(previousLeft != nil && connection == *previousLeft) ||
+					(previousRight != nil && connection == *previousRight) {
+					continue
+				}
+
+				if previousLeft != nil {
+					for connectionL := range lights[*previousLeft] {
+						if connection == connectionL {
+							grid[x-1][y-1] = connectionL
+							coords[connectionL] = [2]int{x - 1, y - 1}
+							continue connection_loop
+						}
+					}
+				}
+				if previousRight != nil {
+					for connectionR := range lights[*previousRight] {
+						if connection == connectionR {
+							grid[x-1][y+1] = connectionR
+							coords[connectionR] = [2]int{x - 1, y + 1}
+							continue connection_loop
+						}
+					}
+				}
+				grid[x][y] = connection
+				coords[connection] = [2]int{x, y}
 			}
 		}
 	}
 
-	return center
+	return grid, coords
 }
 
-func (d *DaySix) PartTwo() int {
-	return 0
+func rotateGrid(size int, grid [][]int, coords map[int][2]int) {
+	for light, coord := range coords {
+		x := coord[1]
+		y := size - 1 - coord[0]
+
+		grid[x][y] = light
+		coords[light] = [2]int{x, y}
+	}
+}
+
+func flipGrid(size int, grid [][]int, coords map[int][2]int, axis string) {
+	for light, coord := range coords {
+		x := coord[0]
+		y := coord[1]
+
+		switch axis {
+		case "x":
+			x = size - 1 - x
+		case "y":
+			y = size - 1 - y
+		}
+
+		grid[x][y] = light
+		coords[light] = [2]int{x, y}
+	}
 }
 
 func parseLights(lightsString string) map[int]map[int]bool {
