@@ -26,7 +26,7 @@ type battery struct {
 	str    string
 }
 
-func (d *DayThree) PartOne() int {
+func (d *DayThree) PartOne() any {
 	var result int
 	var batteries []battery
 
@@ -54,7 +54,7 @@ func (d *DayThree) PartOne() int {
 	return result
 }
 
-func (d *DayThree) PartTwo() int {
+func (d *DayThree) PartTwo() any {
 	var result int
 	var batteries []battery
 	var j_batteries []battery

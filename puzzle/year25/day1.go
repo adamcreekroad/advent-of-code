@@ -17,7 +17,7 @@ func NewDayOne() *DayOne {
 	return &DayOne{input}
 }
 
-func (d *DayOne) PartOne() int {
+func (d *DayOne) PartOne() any {
 	position := 50
 
 	zero_stops := 0
@@ -56,7 +56,7 @@ func (d *DayOne) PartOne() int {
 	return zero_stops
 }
 
-func (d *DayOne) PartTwo() int {
+func (d *DayOne) PartTwo() any {
 	position := 50
 
 	zero_stops := 0

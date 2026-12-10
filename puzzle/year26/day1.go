@@ -18,13 +18,13 @@ func NewDayOne() *DayOne {
 	return &DayOne{input}
 }
 
-func (d *DayOne) PartOne() int {
+func (d *DayOne) PartOne() any {
 	ids := parseIds(d.input)
 
 	return ids[len(ids)-1] * ids[len(ids)-2] * ids[len(ids)-3]
 }
 
-func (d *DayOne) PartTwo() int {
+func (d *DayOne) PartTwo() any {
 	ids := parseIds(d.input)
 
 	return ids[0] * ids[1] * ids[2]

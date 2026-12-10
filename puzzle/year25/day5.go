@@ -17,7 +17,7 @@ func NewDayFive() *DayFive {
 	return &DayFive{input}
 }
 
-func (d *DayFive) PartOne() int {
+func (d *DayFive) PartOne() any {
 	var result int
 
 	split := strings.Split(d.input, "\n\n")
@@ -47,7 +47,7 @@ id_iter:
 	return result
 }
 
-func (d *DayFive) PartTwo() int {
+func (d *DayFive) PartTwo() any {
 	var result int
 
 	split := strings.Split(d.input, "\n\n")

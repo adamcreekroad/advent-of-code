@@ -18,7 +18,7 @@ func NewDayFive() *DayFive {
 	return &DayFive{input}
 }
 
-func (d *DayFive) PartOne() int {
+func (d *DayFive) PartOne() any {
 	sum := 0
 	numbers := map[int]bool{}
 	buttons := parseButtons(d.input)
@@ -43,7 +43,7 @@ func (d *DayFive) PartOne() int {
 	return sum
 }
 
-func (d *DayFive) PartTwo() int {
+func (d *DayFive) PartTwo() any {
 	sum := 0
 	numbers := map[int]bool{}
 	branches := map[string]bool{}

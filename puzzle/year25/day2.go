@@ -19,7 +19,7 @@ func NewDayTwo() *DayTwo {
 	return &DayTwo{input}
 }
 
-func (d *DayTwo) PartOne() int {
+func (d *DayTwo) PartOne() any {
 	id_regex, _ := regexp.Compile("([0-9]+)-([0-9]+)")
 
 	id_ranges := strings.Split(d.input, ",")
@@ -52,7 +52,7 @@ func (d *DayTwo) PartOne() int {
 	return invalid_sum
 }
 
-func (d *DayTwo) PartTwo() int {
+func (d *DayTwo) PartTwo() any {
 	regexes := map[int]*regexp.Regexp{}
 
 	id_regex, _ := regexp.Compile("([0-9]+)-([0-9]+)")

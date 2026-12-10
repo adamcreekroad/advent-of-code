@@ -18,7 +18,7 @@ func NewDayThree() *DayThree {
 
 const treeRune = 35
 
-func (d *DayThree) PartOne() int {
+func (d *DayThree) PartOne() any {
 	squares := 0
 
 	matrix := buildMatrix(d.input)
@@ -46,7 +46,7 @@ func (d *DayThree) PartOne() int {
 	return squares
 }
 
-func (d *DayThree) PartTwo() int {
+func (d *DayThree) PartTwo() any {
 	squares := 0
 
 	matrix := buildMatrix(d.input)

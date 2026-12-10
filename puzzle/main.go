@@ -10,8 +10,8 @@ type PuzzleYear interface {
 }
 
 type Puzzle interface {
-	PartOne() int
-	PartTwo() int
+	PartOne() any
+	PartTwo() any
 }
 
 func NewDay(year int, day int) Puzzle {

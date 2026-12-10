@@ -15,7 +15,7 @@ func NewDayTwo() *DayTwo {
 	return &DayTwo{input}
 }
 
-func (d *DayTwo) PartOne() int {
+func (d *DayTwo) PartOne() any {
 	position := "r"
 	distance := 0
 	distanceMap := map[string][6]string{
@@ -47,7 +47,7 @@ func (d *DayTwo) PartOne() int {
 	return distance
 }
 
-func (d *DayTwo) PartTwo() int {
+func (d *DayTwo) PartTwo() any {
 	counts := map[string]int{"r": 0, "o": 0, "y": 0, "g": 0, "b": 0, "v": 0}
 	for _, char := range d.input {
 		letter := string(char)

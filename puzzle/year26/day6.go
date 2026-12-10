@@ -19,7 +19,7 @@ func NewDaySix() *DaySix {
 	return &DaySix{input}
 }
 
-func (d *DaySix) PartOne() int {
+func (d *DaySix) PartOne() any {
 	lights := parseLights(d.input)
 
 	corners := []int{}

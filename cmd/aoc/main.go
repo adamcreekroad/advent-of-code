@@ -20,7 +20,7 @@ func main() {
 
 	handler := puzzle.NewDay(cli.Year, cli.Day)
 
-	var result int
+	var result any
 
 	switch cli.Part {
 	case 1:

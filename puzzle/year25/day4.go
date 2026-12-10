@@ -20,7 +20,7 @@ func NewDayFour() *DayFour {
 	return &DayFour{input}
 }
 
-func (d *DayFour) PartOne() int {
+func (d *DayFour) PartOne() any {
 	var result int
 
 	input := strings.ReplaceAll(d.input, "\n", "")
@@ -61,7 +61,7 @@ grid_pos:
 	return result
 }
 
-func (d *DayFour) PartTwo() int {
+func (d *DayFour) PartTwo() any {
 	var result int
 
 	grid := strings.ReplaceAll(d.input, "\n", "")
